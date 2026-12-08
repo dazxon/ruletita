@@ -30,8 +30,10 @@ releases ni tags: el paso de publicación es el `git push`.
 
 ```bash
 git push origin main
-# ver el estado de la publicación (tarda ~1 min):
-gh api repos/dazxon/ruletita/pages/builds/latest -q '.status + " " + .commit'
+# ¿qué commit está publicado? (tarda ~1 min; tiene que coincidir con `git rev-parse origin/main`)
+gh api repos/dazxon/ruletita/deployments -q '.[0].sha'
+# prueba de punta a punta contra producción
+node tools/prueba.mjs https://dazxon.github.io/ruletita/
 ```
 
 Si alguna vez Pages no levanta un push, se fuerza a mano:
