@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dazxon Ruleta — elegí al azar con una ruleta de casino</title>
+<meta name="description" content="Cargá tus opciones, girá la ruleta y dejá que decida la suerte. Podés sacar la opción que salió y volver a tirar. Gratis, sin registro, funciona en el navegador.">
+<meta name="theme-color" content="#0b5d2e">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dazxon.github.io/ruletita/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dazxon Ruleta">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://dazxon.github.io/ruletita/">
+<meta property="og:title" content="Dazxon Ruleta — que decida la suerte">
+<meta property="og:description" content="Cargá tus opciones, girá la ruleta y sacá la que salió para volver a tirar.">
+<meta property="og:image" content="https://dazxon.github.io/ruletita/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ruleta de casino roja y negra con borde dorado sobre paño verde">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dazxon Ruleta — que decida la suerte">
+<meta name="twitter:description" content="Cargá tus opciones, girá la ruleta y sacá la que salió para volver a tirar.">
+<meta name="twitter:image" content="https://dazxon.github.io/ruletita/og.png">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Dazxon Ruleta","url":"https://dazxon.github.io/ruletita/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es","description":"Ruleta web para elegir al azar entre tus opciones.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span>Dazxon</span> Ruleta</h1>
+  <p>Cargá las opciones, girá y que decida la suerte.</p>
+</header>
+
+<main>
+  <section class="mesa" aria-label="Ruleta">
+    <div class="rueda">
+      <div class="puntero" aria-hidden="true"></div>
+      <canvas id="cv" width="1000" height="1000" role="img" aria-label="Ruleta con las opciones cargadas"></canvas>
+      <button id="girar" type="button">GIRAR</button>
+    </div>
+    <p id="aviso" class="aviso" role="status"></p>
+  </section>
+
+  <section class="panel" aria-label="Opciones">
+    <h2>Opciones <small id="cuenta"></small></h2>
+    <form id="alta" autocomplete="off">
+      <label class="oculto" for="nueva">Nueva opción</label>
+      <input id="nueva" type="text" maxlength="60" placeholder="Escribí una opción…" enterkeyhint="done">
+      <button type="submit">Agregar</button>
+    </form>
+    <ul id="lista"></ul>
+
+    <div id="fuera" hidden>
+      <h2>Ya salieron</h2>
+      <ul id="salieron"></ul>
+      <button id="volver" type="button" class="sec">Devolver todas a la ruleta</button>
+    </div>
+
+    <div class="pie">
+      <button id="sonido" type="button" class="sec" aria-pressed="true">Sonido: sí</button>
+      <button id="vaciar" type="button" class="sec">Vaciar todo</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="modal" aria-labelledby="gano">
+  <p class="salio">Salió</p>
+  <p id="gano" class="gano"></p>
+  <div class="acciones">
+    <button id="sacarGirar" type="button">Sacarla y volver a girar</button>
+    <button id="sacar" type="button">Sacarla de la ruleta</button>
+    <button id="dejar" type="button" class="sec">Dejarla</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
